@@ -1,0 +1,18 @@
+{
+  "name": "SafeSales",
+  "short_name": "SafeSales",
+  "description": "P2P Escrow for Solana",
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "action": {
+    "title": "SafeSales Escrow",
+    "description": "Secure peer-to-peer escrow on Solana",
+    "icon": "/icon.svg"
+  }
+}

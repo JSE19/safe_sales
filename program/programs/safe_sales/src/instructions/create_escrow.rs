@@ -64,7 +64,7 @@ pub fn handler(ctx: Context<CreateEscrow>, offer_id: [u8; 32], amount: u64, expi
     escrow.vault_bump = vault_bump;
 
     let rent = Rent::get()?;
-    let lamports = rent.minimum_balance(0);
+    let lamports = rent.minimum_balance(0).max(890880); // Rent-exempt for 0-byte account
     let escrow_key = escrow.key();
     let signer_seeds: &[&[u8]] = &[VAULT_SEED, escrow_key.as_ref(), &[vault_bump]];
 

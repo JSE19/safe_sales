@@ -1,0 +1,14 @@
+[
+  {
+    "rel": "actions",
+    "href": "/api/actions/deposit{?offer_id}"
+  },
+  {
+    "rel": "actions",
+    "href": "/api/actions/release{?offer_id}"
+  },
+  {
+    "rel": "actions",
+    "href": "/api/actions/dispute{?offer_id}"
+  }
+]
