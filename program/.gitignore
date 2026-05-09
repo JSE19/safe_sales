@@ -1,0 +1,10 @@
+.anchor
+.DS_Store
+target
+**/*.rs.bk
+node_modules
+test-ledger
+.yarn
+.surfpool
+# Copied by programs/safe_sales/build.rs from target/deploy (BPF artifact)
+programs/safe_sales/tests/fixtures/*.so

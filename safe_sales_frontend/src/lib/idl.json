@@ -1,0 +1,168 @@
+{
+  "version": "0.1.0",
+  "name": "safe_sales",
+  "instructions": [
+    {
+      "name": "initializeConfig",
+      "accounts": [
+        { "name": "config", "isMut": true, "isSigner": false },
+        { "name": "payer", "isMut": true, "isSigner": true },
+        { "name": "oracleAuthority", "isMut": false, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": []
+    },
+    {
+      "name": "createEscrow",
+      "accounts": [
+        { "name": "config", "isMut": false, "isSigner": false },
+        { "name": "escrow", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "seller", "isMut": true, "isSigner": true },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "offerId", "type": { "array": ["u8", 32] } },
+        { "name": "amount", "type": "u64" },
+        { "name": "expiresAt", "type": "i64" }
+      ]
+    },
+    {
+      "name": "deposit",
+      "accounts": [
+        { "name": "escrow", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "buyer", "isMut": true, "isSigner": true },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "offerId", "type": { "array": ["u8", 32] } }
+      ]
+    },
+    {
+      "name": "release",
+      "accounts": [
+        { "name": "escrow", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "seller", "isMut": true, "isSigner": false },
+        { "name": "buyer", "isMut": false, "isSigner": true }
+      ],
+      "args": [
+        { "name": "offerId", "type": { "array": ["u8", 32] } }
+      ]
+    },
+    {
+      "name": "openDispute",
+      "accounts": [
+        { "name": "escrow", "isMut": true, "isSigner": false },
+        { "name": "buyer", "isMut": false, "isSigner": true }
+      ],
+      "args": [
+        { "name": "offerId", "type": { "array": ["u8", 32] } }
+      ]
+    },
+    {
+      "name": "resolveDispute",
+      "accounts": [
+        { "name": "config", "isMut": false, "isSigner": false },
+        { "name": "escrow", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "seller", "isMut": true, "isSigner": false },
+        { "name": "buyer", "isMut": true, "isSigner": false },
+        { "name": "oracleAuthority", "isMut": false, "isSigner": true }
+      ],
+      "args": [
+        { "name": "offerId", "type": { "array": ["u8", 32] } },
+        { "name": "decision", "type": { "defined": "EscrowResolution" } }
+      ]
+    },
+    {
+      "name": "claimTimeout",
+      "accounts": [
+        { "name": "escrow", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "seller", "isMut": false, "isSigner": true }
+      ],
+      "args": [
+        { "name": "offerId", "type": { "array": ["u8", 32] } }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "oracleAuthority", "type": "pubkey" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "Escrow",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "seller", "type": "pubkey" },
+          { "name": "buyer", "type": { "option": "pubkey" } },
+          { "name": "amount", "type": "u64" },
+          { "name": "createdAt", "type": "i64" },
+          { "name": "expiresAt", "type": "i64" },
+          { "name": "status", "type": { "defined": "EscrowStatus" } },
+          { "name": "disputeOpenedAt", "type": { "option": "i64" } },
+          { "name": "resolution", "type": { "option": { "defined": "EscrowResolution" } } },
+          { "name": "offerId", "type": { "array": ["u8", 32] } },
+          { "name": "bump", "type": "u8" },
+          { "name": "vaultBump", "type": "u8" }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "EscrowStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          { "name": "Created" },
+          { "name": "Funded" },
+          { "name": "Released" },
+          { "name": "Disputed" },
+          { "name": "Resolved" },
+          { "name": "Cancelled" }
+        ]
+      }
+    },
+    {
+      "name": "EscrowResolution",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          { "name": "PaySeller" },
+          { "name": "RefundBuyer" }
+        ]
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "CONFIG_SEED",
+      "type": "string",
+      "value": "\"config\""
+    },
+    {
+      "name": "ESCROW_SEED",
+      "type": "string",
+      "value": "\"escrow\""
+    },
+    {
+      "name": "VAULT_SEED",
+      "type": "string",
+      "value": "\"vault\""
+    }
+  ],
+  "metadata": {
+    "address": "5FswKGDJfWyQPc6av8PhNXKLzNGyasGLtD5ioU6tkyse"
+  }
+}

@@ -1,0 +1,19 @@
+[toolchain]
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+safe_sales = "5FswKGDJfWyQPc6av8PhNXKLzNGyasGLtD5ioU6tkyse"
+
+[provider]
+cluster = "localnet"
+wallet = '~\.config\solana\id.json'
+
+[scripts]
+# Build BPF first so `tests/fixtures/safe_sales.so` exists (see programs/safe_sales/build.rs).
+test = "cargo test -p safe_sales"
+
+[hooks]
